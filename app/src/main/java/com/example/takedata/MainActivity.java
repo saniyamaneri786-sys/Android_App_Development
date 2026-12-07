@@ -14,15 +14,22 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        EditText TextBox = findViewById(R.id.textbox);
-        Button Button = findViewById(R.id.submitbutton);
-        TextView TextView = findViewById(R.id.textview);
+       EditText Textbox1=findViewById(R.id.textbox1);
+       EditText Textbox2=findViewById(R.id.textbox2);
+       Button check=findViewById(R.id.checkbutton);
+       TextView textView=findViewById(R.id.textview);
 
-        Button.setOnClickListener(new View.OnClickListener() {
+        check.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String Text = TextBox.getText().toString();
-                TextView.setText(Text);
+                String Text1=Textbox1.getText().toString();
+                String Text2=Textbox2.getText().toString();
+
+                if(Text1.equals(Text2)){
+                    textView.setText("Content is Same!");
+                }else{
+                    textView.setText("Content is not same!");
+                }
             }
         });
     }
